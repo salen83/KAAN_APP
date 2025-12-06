@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAAN App</title>
+<style>
+body { font-family: Arial, sans-serif; margin:0; padding:0; }
+nav { display: flex; background: #2c3e50; }
+nav button { flex:1; padding:10px; color:#fff; background:#34495e; border:none; cursor:pointer; }
+nav button.active { background:#16a085; }
+.screen { display:none; padding:10px; overflow-x:auto; }
+.screen table { border-collapse: collapse; width: 100%; }
+.screen table, .screen th, .screen td { border: 1px solid #444; }
+th, td { padding:5px; text-align:center; }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <button class="tab-btn active" data-target="screen1">Rezultati</button>
+  <button class="tab-btn" data-target="screen2">Statistika</button>
+  <button class="tab-btn" data-target="screen3">Budući mečevi</button>
+  <button class="tab-btn" data-target="screen4">Verovatnoća</button>
+  <button class="tab-btn" data-target="screen5">TOP 50</button>
+</nav>
+
+<!-- Screens -->
+<div id="screen1" class="screen" style="display:block;">
+  <h2>Rezultati zavrsenih mečeva</h2>
+  <table id="resultsTable">
+    <thead>
+      <tr>
+        <th>Domacin</th>
+        <th>Gost</th>
+        <th>Ukupan rezultat</th>
+        <th>2H</th>
+        <th>1H</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Redovi ce se dodavati kasnije -->
+    </tbody>
+  </table>
+</div>
+
+<div id="screen2" class="screen">
+  <h2>Statistika</h2>
+  <table id="statsTable">
+    <thead>
+      <tr>
+        <th>Tim</th>
+        <th>Odigrano</th>
+        <th>Golovi dati</th>
+        <th>Golovi primljeni</th>
+        <th>GG</th>
+        <th>2+</th>
+        <th>%GG</th>
+        <th>%2+</th>
+        <th>NG</th>
+        <th>%NG</th>
+        <th>Extra1</th>
+        <th>Extra2</th>
+        <th>Extra3</th>
+      </tr>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+</div>
+
+<div id="screen3" class="screen">
+  <h2>Unos budućih mečeva</h2>
+  <table id="futureTable">
+    <thead>
+      <tr>
+        <th>Domacin</th>
+        <th>Gost</th>
+      </tr>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+</div>
+
+<div id="screen4" class="screen">
+  <h2>Verovatnoća ishoda</h2>
+  <table id="predictionTable">
+    <thead>
+      <tr>
+        <th>Domacin</th>
+        <th>Gost</th>
+        <th>GG %</th>
+        <th>NG %</th>
+        <th>2+ %</th>
+      </tr>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+</div>
+
+<div id="screen5" class="screen">
+  <h2>TOP 50 mečeva</h2>
+  <table id="top50Table">
+    <thead>
+      <tr>
+        <th>Domacin</th>
+        <th>Gost</th>
+        <th>GG %</th>
+        <th>NG %</th>
+        <th>2+ %</th>
+      </tr>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+</div>
+
+<script>
+// Tab navigation
+const tabs = document.querySelectorAll('.tab-btn');
+const screens = document.querySelectorAll('.screen');
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const target = tab.dataset.target;
+    screens.forEach(screen => screen.style.display = (screen.id === target) ? 'block' : 'none');
+  });
+});
+
+// Funkcije za dodavanje redova (primer)
+function addResult(domacin, gost, total, secondHalf, firstHalf){
+  const tbody = document.getElementById('resultsTable').querySelector('tbody');
+  const row = document.createElement('tr');
+  row.innerHTML = `<td>${domacin}</td><td>${gost}</td><td>${total}</td><td>${secondHalf}</td><td>${firstHalf}</td>`;
+  tbody.appendChild(row);
+}
+
+// Primer dodavanja reda
+addResult("Tim A", "Tim B", "2-1", "1-1", "1-0");
+</script>
+
+</body>
+</html>
